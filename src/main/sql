@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS address_book
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE address_book; -- 切换到通讯录数据库
+
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '用户ID',
+  `username` VARCHAR(50) NOT NULL UNIQUE COMMENT '登录用户名',
+  `password` VARCHAR(50) NOT NULL COMMENT '登录密码',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) COMMENT = '用户登录信息表';
+
+CREATE TABLE IF NOT EXISTS `friend` (
+  `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '联系人ID',
+  `userName` VARCHAR(50) NOT NULL COMMENT '关联登录用户名（对应user表username）',
+  `name` VARCHAR(50) NOT NULL COMMENT '联系人姓名',
+  `phone` VARCHAR(20) NOT NULL COMMENT '联系人电话',
+  `email` VARCHAR(100) DEFAULT '' COMMENT '联系人邮箱',
+  `school` VARCHAR(100) DEFAULT '' COMMENT '学校/学历',
+  `qq` VARCHAR(20) DEFAULT '' COMMENT 'QQ号',
+  `workplace` VARCHAR(100) DEFAULT '' COMMENT '工作单位',
+  `place` VARCHAR(200) DEFAULT '' COMMENT '住址',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '添加时间',
+  -- 外键关联（可选，增强数据完整性）
+  CONSTRAINT `fk_friend_user` FOREIGN KEY (`userName`) REFERENCES `user`(`username`) ON DELETE CASCADE
+) COMMENT = '联系人信息表';

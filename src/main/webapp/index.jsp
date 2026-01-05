@@ -267,7 +267,7 @@
     </style>
     <input type="text" class="search-input" id="searchKeyword" placeholder="输入姓名/号码/学校/住址等关键词搜索..."
            value="<%= request.getParameter("keyword") == null ? "" : URLDecoder.decode(request.getParameter("keyword"), "UTF-8") %>">
-    <button class="search-btn" onclick="searchContacts()">搜索</button>
+    <a href="searchFriend.jsp"><button class="search-btn">搜索联系人</button></a>
     <button class="reset-btn" onclick="resetSearch()">重置</button>
 </div>
 
@@ -490,7 +490,6 @@
         window.location.href = 'index.jsp';
     }
 </script>
-
 <%-- 6. 数据库操作工具方法（封装复用） --%>
 <%!
     // 获取联系人列表
@@ -559,5 +558,6 @@
         return count;
     }
 %>
+
 </body>
 </html>

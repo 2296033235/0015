@@ -40,6 +40,7 @@ public class LoginServlet extends HttpServlet {
             } else {
                 // 登录失败：返回登录页
                 response.sendRedirect(request.getContextPath() + "/login.jsp?error=1");
+
             }
         } catch (Exception e) {
             e.printStackTrace();
